@@ -14,6 +14,9 @@ class Settings:
     # Concurrency limit for outgoing LLM requests to prevent overwhelming the gateway
     CONCURRENT_LLM_LIMIT: int = int(os.getenv("CONCURRENT_LLM_LIMIT", "50"))
 
+    # Judge0 Code Execution API URL (Default to free public instance or local container)
+    JUDGE0_URL: str = os.getenv("JUDGE0_URL", "https://ce.judge0.com")
+
     # Server host & port
     HOST: str = os.getenv("HOST", "0.0.0.0")
     PORT: int = int(os.getenv("PORT", "8000"))

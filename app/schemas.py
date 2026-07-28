@@ -15,6 +15,12 @@ class QuestionType(str, Enum):
     PDF_ASSIGNMENT = "PDF_ASSIGNMENT"# PDF file (word/text or handwritten)
 
 
+class TestCaseModel(BaseModel):
+    input: Optional[str] = ""
+    expected_output: Optional[str] = ""
+    score: Optional[float] = 1.0
+
+
 class QuestionSubmission(BaseModel):
     question_id: str
     question_type: QuestionType
@@ -33,6 +39,11 @@ class QuestionSubmission(BaseModel):
     student_answer_text: Optional[str] = None
     rubric_guidelines: Optional[str] = None
     student_code_output: Optional[str] = None
+
+    # Code Input & Judge0 execution fields
+    language: Optional[str] = "python"
+    starter_code: Optional[str] = None
+    test_cases: Optional[List[TestCaseModel]] = None
 
     # LaTeX specific fields
     expected_latex_answer: Optional[str] = None
